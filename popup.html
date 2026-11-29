@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <title>Psací stroj</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Psací stroj <span class="ver" id="ver"></span></h1>
+    <span id="pill" class="pill" hidden></span>
+  </header>
+  <a id="update" class="note warn update" target="_blank" hidden></a>
+
+  <section id="formView">
+    <div class="step">
+      <div class="stepHead"><span class="num">1</span><b>Text</b><em>vlož i s formátováním</em></div>
+      <div class="toolbar" id="toolbar">
+        <button type="button" data-cmd="formatBlock" data-arg="h1" title="Velký nadpis">H1</button>
+        <button type="button" data-cmd="formatBlock" data-arg="h2" title="Nadpis">H2</button>
+        <button type="button" data-cmd="formatBlock" data-arg="h3" title="Malý nadpis">H3</button>
+        <button type="button" data-cmd="formatBlock" data-arg="p" title="Obyčejný text">Text</button>
+        <button type="button" data-cmd="insertUnorderedList" title="Odrážky">•</button>
+        <button type="button" data-cmd="insertOrderedList" title="Číslovaný seznam">1.</button>
+        <button type="button" data-cmd="bold" title="Tučně"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Kurzíva"><i>I</i></button>
+      </div>
+      <div id="text" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text"
+           data-placeholder="Sem vlož text, který se má postupně napsat…"></div>
+    </div>
+
+    <div class="step">
+      <div class="stepHead"><span class="num">2</span><b>Jak dlouho má psaní trvat</b></div>
+      <div class="presets" id="presets">
+        <button type="button" data-min="30">30 min</button>
+        <button type="button" data-min="60">1 h</button>
+        <button type="button" data-min="120">2 h</button>
+        <button type="button" data-min="180">3 h</button>
+      </div>
+      <div class="inputs">
+        <input id="hours" type="number" min="0" max="72" value="2" aria-label="Hodiny"><em>h</em>
+        <input id="minutes" type="number" min="0" max="59" value="0" aria-label="Minuty"><em>min</em>
+        <span class="endAt" id="endAt"></span>
+      </div>
+    </div>
+
+    <div class="step preview" id="preview" hidden>
+      <div class="stepHead"><span class="num">3</span><b>Náhled průběhu</b><em id="stats"></em></div>
+      <div class="timeline" id="timeline" aria-hidden="true"></div>
+      <div class="axis"><span id="tlStart"></span><span>sloupek = psaní · mezera = pauza</span><span id="tlEnd"></span></div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+
+    <div id="docsBox" class="step docs" hidden>
+      <div class="stepHead"><span class="num">G</span><b>Google Docs</b></div>
+      <label class="check">
+        <input id="formatting" type="checkbox" checked>
+        <span>Psát i formátování (nadpisy, tučné, kurzíva, seznamy) tak, jak ho vidíš v poli Text</span>
+      </label>
+      <label class="check">
+        <input id="toEnd" type="checkbox">
+        <span>Vždy psát na konec dokumentu, i když mezitím přesuneš kurzor</span>
+      </label>
+    </div>
+
+    <details class="more">
+      <summary>Další nastavení</summary>
+      <label class="field">
+        <span>Základní rychlost psaní <b id="cpmLabel"></b></span>
+        <input id="cpm" type="range" min="150" max="900" step="10" value="450">
+      </label>
+      <label class="field">
+        <span>Překlepy <b id="typosLabel"></b></span>
+        <input id="typos" type="range" min="0" max="15" step="1" value="4">
+      </label>
+      <div class="field">
+        <span>Odpočet před začátkem</span>
+        <div class="inputs"><input id="countdown" type="number" min="0" max="60" value="5" aria-label="Odpočet"><em>s</em></div>
+      </div>
+    </details>
+
+    <p id="warn" class="note warn" hidden></p>
+    <p id="error" class="note error" hidden></p>
+
+    <footer class="actions">
+      <button id="startBtn" class="primary">Spustit</button>
+      <p class="hint">Po spuštění <b>klikni do dokumentu</b>. Lištu „…ladí tento prohlížeč“ nech být. Pauza: <kbd>⌥</kbd><kbd>⇧</kbd><kbd>P</kbd></p>
+    </footer>
+  </section>
+
+  <section id="runView" hidden>
+    <div id="bigStatus" class="big"></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="meta"><span id="pct"></span><span id="eta"></span></div>
+    <p id="runMsg" class="note warn" hidden></p>
+    <div class="btns">
+      <button id="pauseBtn">Pauza</button>
+      <button id="resumeBtn" class="primary">Pokračovat</button>
+      <button id="stopBtn" class="danger">Zastavit</button>
+      <button id="newBtn" class="primary">Nový text</button>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
