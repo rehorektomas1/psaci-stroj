@@ -210,8 +210,8 @@ export function buildPlan(rawText, { durationMs, cpm = 450, typoRate = 0.04, for
     let w = i > 0 ? (gaps.get(i - 1) ?? gapKind(chars, i - 1)) : null;
     if (w === 'sentence' && !gaps.has(i - 1) && Math.random() < BREAK_RATE) w = 'break';
     const wordStart = isLetter(ch) && (i === 0 || !isLetter(chars[i - 1]));
-    if (w === 'sentence' || w === 'paragraph' || w === 'break') pace = Math.min(1.8, Math.max(0.55, jitter(0.3)));
-    else if (wordStart) pace = Math.min(1.8, Math.max(0.55, pace * jitter(0.1)));
+    if (w === 'sentence' || w === 'paragraph' || w === 'break') pace = Math.min(3, Math.max(0.33, jitter(0.7)));
+    else if (wordStart) pace = Math.min(3, Math.max(0.33, pace * jitter(0.12)));
 
     if (wordStart) {
       wordEnd = i;

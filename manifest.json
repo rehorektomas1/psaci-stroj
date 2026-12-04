@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Psací stroj",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Postupně napíše vložený text do textového pole během zvolené doby – s přirozenými pauzami a občasnými překlepy.",
   "permissions": [
     "debugger",

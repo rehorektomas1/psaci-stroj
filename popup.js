@@ -105,7 +105,7 @@ function updatePreview() {
   drawTimeline(p, startAt);
   $('facts').replaceChildren(
     fact(`Samotné psaní zabere ~${fmt(p.typingMs)}, zbytek jsou pauzy.`),
-    fact(`Rychlost se mění podle vět: ~${Math.round(p.cpm * 0.6)}–${Math.round(p.cpm * 1.7)} zn./min.`),
+    fact(`Rychlost se mění podle vět: ~${Math.round(p.cpm * 0.35)}–${Math.round(p.cpm * 1.8)} zn./min.`),
     fact(p.paragraphGaps
       ? `Nejdelší pauzy po odstavcích (${p.paragraphGaps}×), kratší po větách.`
       : 'Text má jeden odstavec, pauzy budou po větách.'),
