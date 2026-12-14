@@ -185,7 +185,6 @@ export function buildPlan(rawText, { durationMs, cpm = 450, typoRate = 0.04, for
   const steps = []; // { ch, d: keystroke delay before it, w: kind of pause before it }
   let typos = 0;
 
-  // Typing speed drifts: a little from word to word, more from sentence to sentence.
   let pace = 1;
   const keyDelay = (ch, wordStart) => {
     let m = pace;
@@ -196,7 +195,7 @@ export function buildPlan(rawText, { durationMs, cpm = 450, typoRate = 0.04, for
     else if (!isLetter(ch)) m = 1.4;
     if (DIACRITICS[ch.toLowerCase()]) m *= 1.25;
     if (wordStart) m *= 1.15;
-    let d = base * m * jitter(0.3);
+    let d = base * m * jitter(0.4);
     // Rare short hesitation inside a word.
     if (!wordStart && isLetter(ch) && Math.random() < 0.02) d += base * rand(1, 3);
     return d;
@@ -210,8 +209,11 @@ export function buildPlan(rawText, { durationMs, cpm = 450, typoRate = 0.04, for
     let w = i > 0 ? (gaps.get(i - 1) ?? gapKind(chars, i - 1)) : null;
     if (w === 'sentence' && !gaps.has(i - 1) && Math.random() < BREAK_RATE) w = 'break';
     const wordStart = isLetter(ch) && (i === 0 || !isLetter(chars[i - 1]));
-    if (w === 'sentence' || w === 'paragraph' || w === 'break') pace = Math.min(3, Math.max(0.33, jitter(0.7)));
-    else if (wordStart) pace = Math.min(3, Math.max(0.33, pace * jitter(0.12)));
+    // Speed changes a lot from sentence to sentence, drifts from word to word, and now and then
+    // jumps mid-sentence (a quick burst of a familiar phrase, or slowing down to think).
+    if (w === 'sentence' || w === 'paragraph' || w === 'break') pace = jitter(0.7);
+    else if (wordStart) pace *= Math.random() < 0.15 ? jitter(0.5) : jitter(0.15);
+    pace = Math.min(3.5, Math.max(0.4, pace));
 
     if (wordStart) {
       wordEnd = i;
@@ -261,7 +263,10 @@ export function buildPlan(rawText, { durationMs, cpm = 450, typoRate = 0.04, for
     w ? (WEIGHT[w] + (w === 'think' ? WEIGHT.word : 0)) * jitter(SPREAD[w] ?? 0.45) : 0);
   const wSum = weights.reduce((s, x) => s + x, 0);
   const free = durationMs - typingMs;
-  if (free < 0 || wSum === 0) {
+  if (durationMs == null) {
+    // No target duration (speed demo): natural short pauses after sentences only.
+    pauses = steps.map(({ w }) => (w === 'sentence' || w === 'paragraph' || w === 'break' ? rand(400, 1400) : 0));
+  } else if (free < 0 || wSum === 0) {
     // Text too long for the time (type faster), or nowhere to put pauses (type slower).
     scale = typingMs > 0 ? durationMs / typingMs : 1;
     pauses = weights.map(() => 0);

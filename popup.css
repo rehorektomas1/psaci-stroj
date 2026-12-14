@@ -111,6 +111,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .timeline i { flex: 1; min-width: 0; border-radius: 2px 2px 0 0; background: var(--accent); }
 .axis { display: flex; justify-content: space-between; margin-top: 3px; font-size: 11px; color: var(--muted); }
 
+.demo {
+  height: 74px; overflow: hidden; padding: 7px 9px; border-radius: 8px;
+  background: var(--field); border: 1px solid var(--line);
+  font: 13px/1.5 Georgia, "Times New Roman", serif;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.demo #demoText { white-space: pre-wrap; }
+.caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 1px; vertical-align: -2px; background: var(--fg); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
 .facts { margin: 8px 0 0; padding-left: 16px; font-size: 12px; }
 .facts li { margin-bottom: 2px; }
 

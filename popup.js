@@ -60,12 +60,60 @@ function markPreset() {
   for (const b of document.querySelectorAll('#presets button')) b.setAttribute('aria-pressed', String(+b.dataset.min === total));
 }
 
+// Speed levels: the stored value is still characters per minute; older saves may hold any number.
+const speedButtons = () => [...document.querySelectorAll('#speeds button')];
+const nearestSpeed = (cpm) => speedButtons().reduce((a, b) => (Math.abs(b.dataset.cpm - cpm) < Math.abs(a.dataset.cpm - cpm) ? b : a));
+
 function updateLabels() {
   const cpm = Number($('cpm').value);
-  $('cpmLabel').textContent = `${cpm} zn./min · ~${Math.round(cpm / 6)} slov/min`;
+  const level = nearestSpeed(cpm);
+  for (const b of speedButtons()) b.setAttribute('aria-pressed', String(b === level));
+  // Measured on the demo text, so it includes the slower capitals, diacritics and short pauses.
+  const sample = DEMO.join(' ');
+  let ms = 0;
+  for (let r = 0; r < 5; r++) ms += buildPlan(sample, { cpm, typoRate: 0 }).totalMs;
+  $('cpmLabel').textContent = `průměrně ~${Math.round(((sample.length / (ms / 5)) * 60000) / 6)} slov/min`;
   markPreset();
   const t = Number($('typos').value);
   $('typosLabel').textContent = t ? `asi ${t} % slov` : 'vypnuto';
+}
+
+// Live demo: a few sentences typed with the real planner at the chosen speed, so the
+// changing pace (and typos) can be seen before starting.
+const DEMO = [
+  'Barcelona zavedla turistickou daň už v roce 2012.',
+  'Peníze z ní mají jít hlavně na údržbu města a dopravu.',
+  'Místní si ale stěžují, že centrum je pořád přeplněné.',
+  'Je otázka, jestli vyšší poplatek opravdu něco změní.',
+  'Podobná opatření zkoušejí i Benátky a Amsterdam.',
+  'Hotely tvrdí, že daň odrazuje hlavně rodiny s dětmi.',
+  'Podle průzkumu by ji většina turistů zaplatila bez problémů.',
+  'Nejvíc lidí přijíždí v létě, kdy jsou ulice úplně plné.',
+];
+let demoTimer;
+function runDemo() {
+  clearTimeout(demoTimer);
+  const pool = [...DEMO].sort(() => Math.random() - 0.5);
+  const text = pool.slice(0, 3).join(' ');
+  const p = buildPlan(text, { cpm: Number($('cpm').value), typoRate: Number($('typos').value) / 100 });
+  const out = [], times = [];
+  let k = 0;
+  const t0 = performance.now();
+  (function step() {
+    if ($('formView').hidden) { demoTimer = setTimeout(step, 500); return; }
+    const now = performance.now() - t0;
+    while (k < p.actions.length && p.actions[k][0] <= now) {
+      const ch = p.actions[k++][1];
+      if (ch === '\b') out.pop(); else if (!ch.startsWith('cmd:')) { out.push(ch); times.push(p.actions[k - 1][0]); }
+    }
+    $('demoText').textContent = out.join('');
+    // Speed of the last ~12 keystrokes, ignoring the pauses between sentences.
+    const recent = times.slice(-12);
+    let ms = 0;
+    for (let j = 1; j < recent.length; j++) ms += Math.min(recent[j] - recent[j - 1], 600);
+    if (recent.length > 4) $('demoSpeed').textContent = `teď ~${Math.round(((recent.length - 1) / ms) * 60000 / 6)} slov/min`;
+    demoTimer = k < p.actions.length ? setTimeout(step, 16) : setTimeout(runDemo, 2500);
+  })();
 }
 
 // Plan preview: when it types and when it rests, plus what makes it look human.
@@ -206,6 +254,11 @@ async function checkUpdate() {
   updateLabels();
   updatePreview();
   for (const k of FIELDS) $(k).addEventListener('input', onFormChange);
+  for (const b of speedButtons()) {
+    b.addEventListener('click', () => { $('cpm').value = b.dataset.cpm; onFormChange(); runDemo(); });
+  }
+  if (!speedButtons().some((b) => b.dataset.cpm === $('cpm').value)) $('cpm').value = nearestSpeed(Number($('cpm').value)).dataset.cpm;
+  runDemo();
   for (const b of document.querySelectorAll('#presets button')) {
     b.addEventListener('click', () => {
       $('hours').value = Math.floor(b.dataset.min / 60);

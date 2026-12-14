@@ -44,8 +44,21 @@
       </div>
     </div>
 
+    <div class="step">
+      <div class="stepHead"><span class="num">3</span><b>Rychlost psaní</b><em id="cpmLabel"></em></div>
+      <input id="cpm" type="hidden" value="380">
+      <div class="presets" id="speeds">
+        <button type="button" data-cpm="220">Pomalu</button>
+        <button type="button" data-cpm="380">Středně</button>
+        <button type="button" data-cpm="550">Rychle</button>
+        <button type="button" data-cpm="800">Ultra</button>
+      </div>
+      <div class="demo" aria-hidden="true"><div><span id="demoText"></span><span class="caret"></span></div></div>
+      <div class="axis"><span>ukázka – rychlost se pořád mění</span><span id="demoSpeed"></span></div>
+    </div>
+
     <div class="step preview" id="preview" hidden>
-      <div class="stepHead"><span class="num">3</span><b>Náhled průběhu</b><em id="stats"></em></div>
+      <div class="stepHead"><span class="num">4</span><b>Náhled průběhu</b><em id="stats"></em></div>
       <div class="timeline" id="timeline" aria-hidden="true"></div>
       <div class="axis"><span id="tlStart"></span><span>sloupek = psaní · mezera = pauza</span><span id="tlEnd"></span></div>
       <ul class="facts" id="facts"></ul>
@@ -65,10 +78,6 @@
 
     <details class="more">
       <summary>Další nastavení</summary>
-      <label class="field">
-        <span>Základní rychlost psaní <b id="cpmLabel"></b></span>
-        <input id="cpm" type="range" min="150" max="900" step="10" value="450">
-      </label>
       <label class="field">
         <span>Překlepy <b id="typosLabel"></b></span>
         <input id="typos" type="range" min="0" max="15" step="1" value="4">

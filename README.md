@@ -3,7 +3,7 @@
 Rozšíření pro Chrome, které postupně napíše vložený text do textového pole během zvolené doby (třeba 2 hodin).
 
 - Píše rychle a volný čas rozloží hlavně do pauz mezi větami. Nejdelší pauza je vždy po odstavci, po čárkách a mezi slovy jen krátce. Uprostřed slova se nikdy nezastaví.
-- Rychlost se mění jako u člověka: některé věty jdou rychle, jiné pomaleji. Občas si mezi větami dá delší přestávku (asi u každé sedmé věty).
+- Rychlost vybíráš jako Pomalu / Středně / Rychle / Ultra (průměrně asi 27 / 42 / 63 / 88 slov za minutu) a v okně rozšíření hned vidíš ukázku, jak bude psát. Rychlost se pořád mění jako u člověka: některé věty jdou rychle, jiné pomalu, a i uprostřed věty občas zrychlí nebo zpomalí. Občas si mezi větami dá delší přestávku (asi u každé sedmé věty).
 - Do pole Text můžeš vložit text i s formátováním (z Google Docs, Wordu, webu). Nadpisy, tučné, kurzíva a odrážky se hned ukážou a stejně se pak napíšou. Text z PDF formátování ztrácí, oprav ho lištou nad polem (H1, H2, H3, Text, odrážky, B, I).
 - Občas udělá překlep (vedlejší klávesa, zapomenutá čárka/háček, prohozená, zdvojená nebo vynechaná písmena), napíše ještě pár znaků, všimne si, smaže a opraví.
 - Funguje v běžných polích, v Gmailu i v Google Docs.
@@ -42,7 +42,7 @@ Nastavení zůstane uložené.
 ## Použití
 
 1. Otevři stránku s polem, kam se má psát (např. Google Docs).
-2. Klikni na ikonu, vlož text a vyber, jak dlouho má psaní trvat (30 min, 1 h, 2 h, 3 h nebo vlastní čas). Pod tím uvidíš náhled: kdy se bude psát, kdy pauzy, jak se mění rychlost a kdy bude hotovo. Rychlost, překlepy a odpočet jsou v **Další nastavení**.
+2. Klikni na ikonu, vlož text a vyber, jak dlouho má psaní trvat (30 min, 1 h, 2 h, 3 h nebo vlastní čas). Vyber rychlost (Pomalu, Středně, Rychle, Ultra) – ukázka pod tlačítky ji hned předvede. Pod tím uvidíš náhled: kdy se bude psát, kdy pauzy a kdy bude hotovo. Překlepy a odpočet jsou v **Další nastavení**.
 3. Dej **Spustit**.
 4. Během odpočtu klikni do pole na místo, kam se má psát.
 5. Nahoře se objeví lišta „Psací stroj ladí tento prohlížeč“ – nezavírej ji, jinak se psaní pozastaví.
